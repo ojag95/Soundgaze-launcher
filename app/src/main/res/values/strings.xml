@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">Soundgaze Launcher</string>
+
+    <!-- Servicio de notificaciones / sesiones multimedia -->
+    <string name="notification_listener_label">Soundgaze: sesiones multimedia</string>
+    <string name="media_access_title">Acceso a la reproducción</string>
+    <string name="media_access_message">Para mostrar lo que suena en el dispositivo, concede a Soundgaze acceso a las notificaciones.</string>
+    <string name="media_access_button">Conceder acceso</string>
+    <string name="media_access_granted">Concedido</string>
+    <string name="media_access_denied">No concedido</string>
+    <string name="media_nothing_playing">Nada en reproducción</string>
+    <string name="media_nothing_playing_hint">Abre tu reproductor con un gesto para empezar</string>
+    <string name="media_unknown_title">Título desconocido</string>
+    <string name="media_play">Reproducir</string>
+    <string name="media_pause">Pausar</string>
+    <string name="media_next">Siguiente</string>
+    <string name="media_previous">Anterior</string>
+    <string name="media_artwork">Portada</string>
+
+    <string name="status_none">Sin estado</string>
+    <string name="status_stopped">Detenido</string>
+    <string name="status_paused">En pausa</string>
+    <string name="status_playing">Reproduciendo</string>
+    <string name="status_buffering">Cargando…</string>
+    <string name="status_connecting">Conectando…</string>
+    <string name="status_fast_forwarding">Avance rápido</string>
+    <string name="status_rewinding">Retrocediendo</string>
+    <string name="status_skipping">Cambiando de pista</string>
+    <string name="status_error">Error</string>
+
+    <!-- Navegación -->
+    <string name="action_back">Volver</string>
+    <string name="action_all_apps">Todas las apps</string>
+    <string name="action_gesture_settings">Ajustes de gestos</string>
+
+    <!-- Cajón de apps -->
+    <string name="apps_title">Aplicaciones</string>
+    <string name="apps_search">Buscar apps</string>
+    <string name="apps_clear_search">Borrar búsqueda</string>
+    <string name="apps_empty">No se encontraron apps</string>
+
+    <!-- Gestos -->
+    <string name="gesture_swipe_right">Deslizar a la derecha</string>
+    <string name="gesture_swipe_left">Deslizar a la izquierda</string>
+    <string name="gesture_swipe_up">Deslizar hacia arriba</string>
+    <string name="gesture_unassigned">Sin asignar</string>
+    <string name="gesture_unassigned_hint">Sin asignar · suelta para configurar</string>
+    <string name="gesture_settings_title">Gestos</string>
+    <string name="gesture_settings_section_gestures">Gestos de la pantalla principal</string>
+    <string name="gesture_settings_section_gestures_hint">Elige qué app se abre con cada gesto: tu reproductor, Last.fm, Pano Scrobbler, ViPER4Android, un ecualizador…</string>
+    <string name="gesture_settings_section_access">Permisos</string>
+    <string name="gesture_picker_none">Ninguna (dejar libre)</string>
+</resources>
