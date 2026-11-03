@@ -12,6 +12,8 @@ data class AppInfo(
     val component: ComponentName,
     val user: UserHandle,
     val icon: ImageBitmap,
+    /** Clave precalculada para LazyGrid; evita asignaciones de String al hacer scroll. */
+    val id: String = "${component.packageName}/${component.className}#${user.hashCode()}",
 ) {
     val packageName: String get() = component.packageName
 }

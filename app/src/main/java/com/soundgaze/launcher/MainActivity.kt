@@ -11,11 +11,23 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.soundgaze.launcher.media.MediaSessionRepository
 import com.soundgaze.launcher.media.NotificationAccess
+import com.soundgaze.launcher.settings.LauncherPreferences
+import com.soundgaze.launcher.settings.LauncherToggle
 import com.soundgaze.launcher.ui.LauncherApp
 import com.soundgaze.launcher.ui.LauncherScreen
 import com.soundgaze.launcher.ui.theme.SoundgazeLauncherTheme
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
@@ -41,6 +53,8 @@ class MainActivity : ComponentActivity() {
             override fun handleOnBackPressed() = Unit
         })
 
+        observeImmersiveMode()
+
         setContent {
             SoundgazeLauncherTheme(darkTheme = true) {
                 LauncherApp(
@@ -48,6 +62,45 @@ class MainActivity : ComponentActivity() {
                     onNavigate = { screen = it },
                     hasNotificationAccess = hasNotificationAccess,
                 )
+            }
+        }
+    }
+
+    /**
+     * Aplica las barras del sistema según la pantalla y la preferencia de pantalla completa:
+     * en el cajón de aplicaciones (`AllApps`), la barra de estado permanece siempre visible.
+     */
+    private fun observeImmersiveMode() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                combine(
+                    LauncherPreferences.state,
+                    snapshotFlow { screen },
+                ) { prefs, currentScreen ->
+                    prefs[LauncherToggle.IMMERSIVE_MODE] to (currentScreen == LauncherScreen.AllApps)
+                }
+                    .distinctUntilChanged()
+                    .collect { (immersive, forceStatusBar) ->
+                        applySystemBars(immersive = immersive, forceStatusBar = forceStatusBar)
+                    }
+            }
+        }
+    }
+
+    private fun applySystemBars(immersive: Boolean, forceStatusBar: Boolean) {
+        val controller = WindowCompat.getInsetsController(window, window.decorView)
+        when {
+            !immersive -> controller.show(WindowInsetsCompat.Type.systemBars())
+            forceStatusBar -> {
+                controller.systemBarsBehavior =
+                    WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                controller.show(WindowInsetsCompat.Type.statusBars())
+                controller.hide(WindowInsetsCompat.Type.navigationBars())
+            }
+            else -> {
+                controller.systemBarsBehavior =
+                    WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                controller.hide(WindowInsetsCompat.Type.systemBars())
             }
         }
     }

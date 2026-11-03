@@ -31,7 +31,7 @@
     <!-- Navegación -->
     <string name="action_back">Volver</string>
     <string name="action_all_apps">Todas las apps</string>
-    <string name="action_gesture_settings">Ajustes de gestos</string>
+    <string name="action_settings">Ajustes</string>
 
     <!-- Cajón de apps -->
     <string name="apps_title">Aplicaciones</string>
@@ -45,9 +45,78 @@
     <string name="gesture_swipe_up">Deslizar hacia arriba</string>
     <string name="gesture_unassigned">Sin asignar</string>
     <string name="gesture_unassigned_hint">Sin asignar · suelta para configurar</string>
-    <string name="gesture_settings_title">Gestos</string>
+    <string name="settings_title">Ajustes</string>
     <string name="gesture_settings_section_gestures">Gestos de la pantalla principal</string>
     <string name="gesture_settings_section_gestures_hint">Elige qué app se abre con cada gesto: tu reproductor, Last.fm, Pano Scrobbler, ViPER4Android, un ecualizador…</string>
     <string name="gesture_settings_section_access">Permisos</string>
     <string name="gesture_picker_none">Ninguna (dejar libre)</string>
+
+    <!-- Ajustes: secciones -->
+    <string name="settings_section_status_bar">Barra superior</string>
+    <string name="settings_section_player">Reproductor</string>
+    <string name="settings_section_app_drawer">Cajón de aplicaciones</string>
+    <string name="settings_section_system">Sistema</string>
+
+    <!-- Ajustes: mini reproductor en el cajón -->
+    <string name="mini_player_position_title">Mini reproductor</string>
+    <string name="mini_player_position_summary">Muestra la canción actual y controles rápidos en el listado de apps</string>
+    <string name="mini_player_pos_top">Arriba</string>
+    <string name="mini_player_pos_bottom">Abajo</string>
+    <string name="mini_player_pos_off">Desactivado</string>
+    <string name="toggle_mini_player_full_width_title">Mini reproductor a ancho completo</string>
+    <string name="toggle_mini_player_full_width_summary">Extiende la barra de borde a borde de la pantalla</string>
+
+    <!-- Ajustes: interruptores -->
+    <string name="allowed_players_title">Reproductores permitidos</string>
+    <string name="allowed_players_all">Todos (cualquier aplicación con sesión multimedia)</string>
+    <string name="allowed_players_allow_all_button">Permitir todos (sin filtro)</string>
+    <string name="toggle_battery_title">Mostrar batería en pantalla completa</string>
+    <string name="toggle_battery_summary">Muestra porcentaje e indicador de carga cuando la barra de estado está oculta</string>
+    <string name="toggle_audio_output_title">Mostrar salida de audio</string>
+    <string name="toggle_audio_output_summary">Indica si suena por Bluetooth, audífonos con cable, USB o altavoz</string>
+    <string name="toggle_custom_actions_title">Acciones del reproductor</string>
+    <string name="toggle_custom_actions_summary">Botones extra que publica la app (aleatorio, repetir, me gusta…)</string>
+    <string name="toggle_dynamic_color_title">Color desde la portada</string>
+    <string name="toggle_dynamic_color_summary">El color de acento se adapta a cada álbum</string>
+    <string name="toggle_wavy_progress_title">Barra de progreso con ondas</string>
+    <string name="toggle_wavy_progress_summary">Animación de onda al reproducir (estilo Android)</string>
+    <string name="toggle_tap_artwork_title">Tocar portada para pausar</string>
+    <string name="toggle_tap_artwork_summary">Si está desactivado, tocar la portada abre el reproductor</string>
+    <string name="toggle_artwork_volume_title">Volumen deslizando sobre la portada</string>
+    <string name="toggle_artwork_volume_summary">Arriba sube, abajo baja. Desliza hacia arriba fuera de la portada para el gesto de app</string>
+    <string name="toggle_artwork_swipe_skip_title">Cambiar canción en la portada</string>
+    <string name="toggle_artwork_swipe_skip_summary">Desliza a izquierda o derecha sobre la portada. Desliza fuera de ella para los gestos de apps</string>
+    <string name="toggle_immersive_title">Pantalla completa</string>
+    <string name="toggle_immersive_summary">Oculta las barras del sistema; desliza desde el borde para verlas</string>
+
+    <!-- Indicadores -->
+    <string name="battery_level">%1$d%%</string>
+    <string name="battery_charging">Cargando</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_wired">Audífonos</string>
+    <string name="output_usb">USB</string>
+    <string name="output_hdmi">HDMI</string>
+    <string name="output_speaker">Altavoz</string>
+    <string name="volume_label">Volumen</string>
+
+    <!-- Onboarding / Guía inicial -->
+    <string name="onboarding_reopen_title">Ver guía de bienvenida</string>
+    <string name="onboarding_reopen_summary">Vuelve a abrir el asistente de configuración inicial</string>
+    <string name="onboarding_next">Siguiente</string>
+    <string name="onboarding_back">Atrás</string>
+    <string name="onboarding_finish">Empezar a usar</string>
+    <string name="onboarding_step_indicator">Paso %1$d de %2$d</string>
+
+    <string name="onboarding_welcome_title">Bienvenido a Soundgaze</string>
+    <string name="onboarding_welcome_subtitle">Convierte tu Android en un reproductor dedicado estilo Walkman</string>
+    <string name="onboarding_disclaimer_title">Importante: No es un reproductor de audio</string>
+    <string name="onboarding_disclaimer_body">Soundgaze es una pantalla de inicio (Launcher) que se conecta a tus reproductores favoritos (Poweramp, Spotify, YouTube Music, UAPP…) mediante las sesiones multimedia del sistema para mostrar su portada, controles y abrir tus apps de sonido con gestos rápidos.</string>
+    <string name="onboarding_permission_card_title">1. Concede acceso a notificaciones</string>
+    <string name="onboarding_permission_card_body">Es necesario para leer la canción actual y enviar comandos de reproducción.</string>
+
+    <string name="onboarding_players_title">Elige tus reproductores</string>
+    <string name="onboarding_players_subtitle">Selecciona qué apps quieres controlar para ignorar sonidos de navegadores o redes sociales. Si no marcas ninguna, se mostrarán todas.</string>
+
+    <string name="onboarding_customize_title">Personaliza tu experiencia</string>
+    <string name="onboarding_customize_subtitle">Activa las funciones que prefieras (puedes cambiarlas cuando quieras en Ajustes).</string>
 </resources>

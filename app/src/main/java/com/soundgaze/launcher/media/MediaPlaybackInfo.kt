@@ -28,6 +28,17 @@ enum class PlaybackStatus {
     }
 }
 
+/**
+ * Botón extra que publica la app reproductora (aleatorio, repetir, me gusta…).
+ * El icono es un recurso de la otra app, ya convertido a bitmap.
+ */
+@Immutable
+data class MediaCustomAction(
+    val action: String,
+    val name: String,
+    val icon: ImageBitmap?,
+)
+
 /** Instantánea de la sesión multimedia activa del dispositivo. */
 @Immutable
 data class MediaPlaybackInfo(
@@ -47,6 +58,8 @@ data class MediaPlaybackInfo(
     val playbackSpeed: Float,
     /** Máscara de bits con las acciones soportadas (PlaybackState.ACTION_*). */
     val actions: Long,
+    /** Acciones personalizadas en el orden que define la app. */
+    val customActions: List<MediaCustomAction> = emptyList(),
 ) {
     val isPlaying: Boolean get() = status == PlaybackStatus.PLAYING
 

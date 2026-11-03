@@ -18,10 +18,19 @@ import android.util.Log
 import androidx.annotation.MainThread
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.core.content.res.ResourcesCompat
+import androidx.core.graphics.drawable.toBitmap
 import com.soundgaze.launcher.apps.AppsRepository
+import com.soundgaze.launcher.settings.LauncherPreferences
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 /**
  * Observa las sesiones multimedia activas del sistema mediante [MediaSessionManager]
@@ -34,6 +43,7 @@ import kotlinx.coroutines.flow.asStateFlow
 object MediaSessionRepository {
 
     private const val TAG = "MediaSessionRepo"
+    private const val CUSTOM_ICON_SIZE_DP = 32
 
     private val _playback = MutableStateFlow<MediaPlaybackInfo?>(null)
     /** Sesión multimedia más relevante (la que está sonando o, si no, la de mayor prioridad). */
@@ -43,8 +53,19 @@ object MediaSessionRepository {
     val isObserving: StateFlow<Boolean> = _isObserving.asStateFlow()
 
     private val mainHandler = Handler(Looper.getMainLooper())
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var appContext: Context? = null
     private var sessionManager: MediaSessionManager? = null
+
+    init {
+        // Si el usuario cambia los reproductores permitidos en Ajustes, reevaluamos la sesión activa.
+        scope.launch {
+            LauncherPreferences.state
+                .map { it.allowedMediaPackages }
+                .distinctUntilChanged()
+                .collect { if (sessionManager != null) refresh() }
+        }
+    }
 
     /** Controladores registrados, en el orden de prioridad que da el sistema. */
     private var controllers: List<MediaController> = emptyList()
@@ -53,6 +74,9 @@ object MediaSessionRepository {
 
     /** Caché de nombres de apps por packageName para no consultar PackageManager en cada evento. */
     private val appLabelCache = mutableMapOf<String, String>()
+
+    /** Iconos de acciones personalizadas, por "paquete:idRecurso". */
+    private val customIconCache = mutableMapOf<String, ImageBitmap?>()
 
     /** Caché del último Bitmap convertido a ImageBitmap para no recrearlo en cada tick de estado. */
     private var cachedBitmapRef: Bitmap? = null
@@ -104,6 +128,13 @@ object MediaSessionRepository {
     fun skipToNext() { activeController?.transportControls?.skipToNext() }
     fun skipToPrevious() { activeController?.transportControls?.skipToPrevious() }
     fun seekTo(positionMs: Long) { activeController?.transportControls?.seekTo(positionMs) }
+
+    /** Ejecuta una acción personalizada de la sesión activa (p. ej. aleatorio). */
+    fun sendCustomAction(action: String) {
+        val controller = activeController ?: return
+        val custom = controller.playbackState?.customActions?.firstOrNull { it.action == action }
+        controller.transportControls.sendCustomAction(action, custom?.extras)
+    }
 
     /**
      * Abre la pantalla de la app que controla la sesión activa. Usa el
@@ -159,8 +190,14 @@ object MediaSessionRepository {
     }
 
     private fun refresh() {
-        val chosen = controllers.firstOrNull { it.playbackState.isActivelyPlaying() }
-            ?: controllers.firstOrNull()
+        val allowed = LauncherPreferences.state.value.allowedMediaPackages
+        val eligible = if (allowed.isEmpty()) {
+            controllers
+        } else {
+            controllers.filter { it.packageName in allowed }
+        }
+        val chosen = eligible.firstOrNull { it.playbackState.isActivelyPlaying() }
+            ?: eligible.firstOrNull()
         activeController = chosen
         _playback.value = chosen?.toInfo()
     }
@@ -194,7 +231,36 @@ object MediaSessionRepository {
             positionUpdateTime = state?.lastPositionUpdateTime ?: 0L,
             playbackSpeed = state?.playbackSpeed ?: 1f,
             actions = state?.actions ?: 0L,
+            customActions = state?.customActions.orEmpty().map { custom ->
+                MediaCustomAction(
+                    action = custom.action,
+                    name = custom.name.toString(),
+                    icon = loadCustomActionIcon(packageName, custom.icon),
+                )
+            },
         )
+    }
+
+    /** Carga el icono (recurso de la app reproductora) una sola vez y lo cachea. */
+    private fun loadCustomActionIcon(packageName: String, iconRes: Int): ImageBitmap? {
+        if (iconRes == 0) return null
+        val key = "$packageName:$iconRes"
+        // containsKey en vez de getOrPut: también cacheamos los fallos (null).
+        if (customIconCache.containsKey(key)) return customIconCache[key]
+        val pm = appContext?.packageManager ?: return null
+        val icon = try {
+            val res = pm.getResourcesForApplication(packageName)
+            ResourcesCompat.getDrawable(res, iconRes, null)?.let { drawable ->
+                val size = (CUSTOM_ICON_SIZE_DP * res.displayMetrics.density).toInt()
+                drawable.toBitmap(size, size).asImageBitmap()
+            }
+        } catch (e: Exception) {
+            // NameNotFound, Resources.NotFound u otros: simplemente no hay icono.
+            Log.w(TAG, "No se pudo cargar el icono $iconRes de $packageName", e)
+            null
+        }
+        customIconCache[key] = icon
+        return icon
     }
 
     private fun MediaMetadata.artworkImageBitmap(): ImageBitmap? {

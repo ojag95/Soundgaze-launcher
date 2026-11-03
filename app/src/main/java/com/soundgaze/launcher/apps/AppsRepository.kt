@@ -18,12 +18,16 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.Collator
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Mantiene la lista de apps lanzables usando [LauncherApps] y se actualiza sola
@@ -43,12 +47,29 @@ object AppsRepository {
     private var launcherApps: LauncherApps? = null
     private var loadJob: Job? = null
 
+    /** Caché de AppInfo por clave para no recargar iconos que no han cambiado. */
+    private val cache = ConcurrentHashMap<String, AppInfo>()
+
     private val packageCallback = object : LauncherApps.Callback() {
-        override fun onPackageRemoved(packageName: String, user: UserHandle) = reload()
+        override fun onPackageRemoved(packageName: String, user: UserHandle) {
+            evictPackage(packageName)
+            reload()
+        }
         override fun onPackageAdded(packageName: String, user: UserHandle) = reload()
-        override fun onPackageChanged(packageName: String, user: UserHandle) = reload()
+        override fun onPackageChanged(packageName: String, user: UserHandle) {
+            evictPackage(packageName)
+            reload()
+        }
         override fun onPackagesAvailable(p: Array<out String>, u: UserHandle, r: Boolean) = reload()
-        override fun onPackagesUnavailable(p: Array<out String>, u: UserHandle, r: Boolean) = reload()
+        override fun onPackagesUnavailable(p: Array<out String>, u: UserHandle, r: Boolean) {
+            p.forEach(::evictPackage)
+            reload()
+        }
+    }
+
+    private fun evictPackage(packageName: String) {
+        val prefix = "$packageName/"
+        cache.keys.removeIf { it.startsWith(prefix) }
     }
 
     @MainThread
@@ -107,20 +128,22 @@ object AppsRepository {
         return launch(context, component)
     }
 
-    private fun queryApps(): List<AppInfo> {
-        val ctx = appContext ?: return emptyList()
-        val la = launcherApps ?: return emptyList()
+    private suspend fun queryApps(): List<AppInfo> = coroutineScope {
+        val ctx = appContext ?: return@coroutineScope emptyList()
+        val la = launcherApps ?: return@coroutineScope emptyList()
         val metrics = ctx.resources.displayMetrics
         val iconPx = (ICON_SIZE_DP * metrics.density).toInt()
         val users = ctx.getSystemService(UserManager::class.java)?.userProfiles
             ?: listOf(Process.myUserHandle())
-        val collator = Collator.getInstance()
 
-        return users.asSequence()
-            .flatMap { user -> la.getActivityList(null, user).asSequence() }
+        val activities = users.flatMap { user -> la.getActivityList(null, user) }
             .filter { it.componentName.packageName != ctx.packageName }
-            .mapNotNull { info ->
-                runCatching {
+
+        // Carga iconos en paralelo en todos los núcleos disponibles y reutiliza la caché.
+        val loaded = activities.map { info ->
+            async(Dispatchers.Default) {
+                val id = "${info.componentName.packageName}/${info.componentName.className}#${info.user.hashCode()}"
+                cache[id] ?: runCatching {
                     AppInfo(
                         label = info.label.toString(),
                         component = info.componentName,
@@ -128,10 +151,13 @@ object AppsRepository {
                         icon = info.getBadgedIcon(metrics.densityDpi)
                             .toBitmap(iconPx, iconPx)
                             .asImageBitmap(),
-                    )
+                        id = id,
+                    ).also { cache[id] = it }
                 }.getOrNull()
             }
-            .sortedWith { a, b -> collator.compare(a.label, b.label) }
-            .toList()
+        }.awaitAll().filterNotNull()
+
+        val collator = Collator.getInstance()
+        loaded.sortedWith { a, b -> collator.compare(a.label, b.label) }
     }
 }
