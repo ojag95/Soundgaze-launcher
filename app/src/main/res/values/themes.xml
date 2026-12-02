@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tema que muestra el fondo de pantalla del sistema detrás del launcher -->
     <style name="Theme.SoundgazeLauncher" parent="android:Theme.Material.Wallpaper.NoTitleBar">
         <item name="android:windowShowWallpaper">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>

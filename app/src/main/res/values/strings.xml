@@ -1,10 +1,9 @@
 <resources>
-    <string name="app_name">Soundgaze Launcher</string>
+    <string name="app_name" translatable="false">Soundgaze Launcher</string>
 
-    <!-- Servicio de notificaciones / sesiones multimedia -->
     <string name="notification_listener_label">Soundgaze: sesiones multimedia</string>
     <string name="media_access_title">Acceso a la reproducción</string>
-    <string name="media_access_message">Para mostrar lo que suena en el dispositivo, concede a Soundgaze acceso a las notificaciones.</string>
+    <string name="media_access_message">Para mostrar lo que suena en el dispositivo, concede a Soundgaze Launcher acceso a las notificaciones.</string>
     <string name="media_access_button">Conceder acceso</string>
     <string name="media_access_granted">Concedido</string>
     <string name="media_access_denied">No concedido</string>
@@ -28,36 +27,49 @@
     <string name="status_skipping">Cambiando de pista</string>
     <string name="status_error">Error</string>
 
-    <!-- Navegación -->
     <string name="action_back">Volver</string>
     <string name="action_all_apps">Todas las apps</string>
     <string name="action_settings">Ajustes</string>
+    <string name="action_lock">Bloquear controles</string>
+    <string name="action_unlock">Desbloquear controles</string>
 
-    <!-- Cajón de apps -->
     <string name="apps_title">Aplicaciones</string>
+    <string name="apps_pinned_section">Fijadas</string>
+    <string name="apps_all_section">Todas</string>
     <string name="apps_search">Buscar apps</string>
     <string name="apps_clear_search">Borrar búsqueda</string>
     <string name="apps_empty">No se encontraron apps</string>
+    <string name="app_action_pin">Fijar arriba</string>
+    <string name="app_action_unpin">Desfijar</string>
+    <string name="app_action_info">Información de la app</string>
+    <string name="app_action_uninstall">Desinstalar</string>
+    <string name="app_action_hide">Ocultar</string>
+    <string name="hidden_apps_title">Aplicaciones ocultas</string>
+    <string name="hidden_apps_none">Ninguna</string>
+    <string name="hidden_apps_show_all_button">Mostrar todas</string>
 
-    <!-- Gestos -->
     <string name="gesture_swipe_right">Deslizar a la derecha</string>
     <string name="gesture_swipe_left">Deslizar a la izquierda</string>
     <string name="gesture_swipe_up">Deslizar hacia arriba</string>
+    <string name="gesture_swipe_down">Deslizar hacia abajo</string>
+    <string name="gesture_actions_section">Acciones del launcher y sistema</string>
+    <string name="gesture_action_app_drawer">Cajón de aplicaciones</string>
+    <string name="gesture_action_notifications">Cortina de notificaciones</string>
+    <string name="gesture_action_launcher_settings">Ajustes del launcher</string>
+    <string name="gesture_action_system_settings">Ajustes del sistema</string>
     <string name="gesture_unassigned">Sin asignar</string>
     <string name="gesture_unassigned_hint">Sin asignar · suelta para configurar</string>
     <string name="settings_title">Ajustes</string>
     <string name="gesture_settings_section_gestures">Gestos de la pantalla principal</string>
-    <string name="gesture_settings_section_gestures_hint">Elige qué app se abre con cada gesto: tu reproductor, Last.fm, Pano Scrobbler, ViPER4Android, un ecualizador…</string>
+    <string name="gesture_settings_section_gestures_hint">Elige qué app se abre con cada gesto: tu reproductor o herramientas como Last.fm, Pano Scrobbler, ViPER4Android, un ecualizador…</string>
     <string name="gesture_settings_section_access">Permisos</string>
     <string name="gesture_picker_none">Ninguna (dejar libre)</string>
 
-    <!-- Ajustes: secciones -->
     <string name="settings_section_status_bar">Barra superior</string>
     <string name="settings_section_player">Reproductor</string>
     <string name="settings_section_app_drawer">Cajón de aplicaciones</string>
     <string name="settings_section_system">Sistema</string>
 
-    <!-- Ajustes: mini reproductor en el cajón -->
     <string name="mini_player_position_title">Mini reproductor</string>
     <string name="mini_player_position_summary">Muestra la canción actual y controles rápidos en el listado de apps</string>
     <string name="mini_player_pos_top">Arriba</string>
@@ -66,10 +78,22 @@
     <string name="toggle_mini_player_full_width_title">Mini reproductor a ancho completo</string>
     <string name="toggle_mini_player_full_width_summary">Extiende la barra de borde a borde de la pantalla</string>
 
-    <!-- Ajustes: interruptores -->
     <string name="allowed_players_title">Reproductores permitidos</string>
     <string name="allowed_players_all">Todos (cualquier aplicación con sesión multimedia)</string>
     <string name="allowed_players_allow_all_button">Permitir todos (sin filtro)</string>
+    <string name="player_style_title">Estilo del reproductor</string>
+    <string name="player_style_summary">Elige cómo se muestran la portada y los controles</string>
+    <string name="player_style_classic">Clásico</string>
+    <string name="player_style_fullscreen">Portada completa</string>
+    <string name="player_style_color_gradient">Degradado de color</string>
+    <string name="color_gradient_intensity_title">Intensidad del color</string>
+    <string name="track_alignment_title">Alineación de pista</string>
+    <string name="track_alignment_center">Centrado</string>
+    <string name="track_alignment_start">Izquierda</string>
+    <string name="player_font_title">Tipografía</string>
+    <string name="player_font_default">Sistema</string>
+    <string name="player_font_serif">Serif</string>
+    <string name="player_font_monospace">Monospace</string>
     <string name="toggle_battery_title">Mostrar batería en pantalla completa</string>
     <string name="toggle_battery_summary">Muestra porcentaje e indicador de carga cuando la barra de estado está oculta</string>
     <string name="toggle_audio_output_title">Mostrar salida de audio</string>
@@ -79,27 +103,36 @@
     <string name="toggle_dynamic_color_title">Color desde la portada</string>
     <string name="toggle_dynamic_color_summary">El color de acento se adapta a cada álbum</string>
     <string name="toggle_wavy_progress_title">Barra de progreso con ondas</string>
-    <string name="toggle_wavy_progress_summary">Animación de onda al reproducir (estilo Android)</string>
+    <string name="toggle_wavy_progress_summary">Animación de onda al reproducir (estilo Material You)</string>
     <string name="toggle_tap_artwork_title">Tocar portada para pausar</string>
     <string name="toggle_tap_artwork_summary">Si está desactivado, tocar la portada abre el reproductor</string>
     <string name="toggle_artwork_volume_title">Volumen deslizando sobre la portada</string>
     <string name="toggle_artwork_volume_summary">Arriba sube, abajo baja. Desliza hacia arriba fuera de la portada para el gesto de app</string>
     <string name="toggle_artwork_swipe_skip_title">Cambiar canción en la portada</string>
     <string name="toggle_artwork_swipe_skip_summary">Desliza a izquierda o derecha sobre la portada. Desliza fuera de ella para los gestos de apps</string>
+    <string name="toggle_gesture_hints_title">Mostrar guía de gestos</string>
+    <string name="toggle_gesture_hints_summary">Muestra en la pantalla principal qué hace cada gesto asignado</string>
     <string name="toggle_immersive_title">Pantalla completa</string>
     <string name="toggle_immersive_summary">Oculta las barras del sistema; desliza desde el borde para verlas</string>
+    <string name="toggle_keep_screen_on_title">Mantener pantalla encendida</string>
+    <string name="toggle_keep_screen_on_summary">Evita que la pantalla se apague mientras suena música</string>
+    <string name="toggle_oled_saver_title">Protector OLED (AOD ligero)</string>
+    <string name="toggle_oled_saver_summary">Muestra un reloj tenue en negro puro tras 20 s de inactividad</string>
+    <string name="oled_elements_title">Mostrar en protector OLED</string>
+    <string name="oled_element_clock">Reloj</string>
+    <string name="oled_element_track">Canción y artista</string>
+    <string name="oled_element_artwork">Portada</string>
+    <string name="oled_element_battery">Batería</string>
 
-    <!-- Indicadores -->
-    <string name="battery_level">%1$d%%</string>
+    <string name="battery_level" translatable="false">%1$d%%</string>
     <string name="battery_charging">Cargando</string>
-    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_bluetooth" translatable="false">Bluetooth</string>
     <string name="output_wired">Audífonos</string>
-    <string name="output_usb">USB</string>
-    <string name="output_hdmi">HDMI</string>
+    <string name="output_usb" translatable="false">USB</string>
+    <string name="output_hdmi" translatable="false">HDMI</string>
     <string name="output_speaker">Altavoz</string>
     <string name="volume_label">Volumen</string>
 
-    <!-- Onboarding / Guía inicial -->
     <string name="onboarding_reopen_title">Ver guía de bienvenida</string>
     <string name="onboarding_reopen_summary">Vuelve a abrir el asistente de configuración inicial</string>
     <string name="onboarding_next">Siguiente</string>
@@ -107,10 +140,10 @@
     <string name="onboarding_finish">Empezar a usar</string>
     <string name="onboarding_step_indicator">Paso %1$d de %2$d</string>
 
-    <string name="onboarding_welcome_title">Bienvenido a Soundgaze</string>
-    <string name="onboarding_welcome_subtitle">Convierte tu Android en un reproductor dedicado estilo Walkman</string>
+    <string name="onboarding_welcome_title">Bienvenido a Soundgaze Launcher</string>
+    <string name="onboarding_welcome_subtitle">Convierte tu Android en un reproductor dedicado</string>
     <string name="onboarding_disclaimer_title">Importante: No es un reproductor de audio</string>
-    <string name="onboarding_disclaimer_body">Soundgaze es una pantalla de inicio (Launcher) que se conecta a tus reproductores favoritos (Poweramp, Spotify, YouTube Music, UAPP…) mediante las sesiones multimedia del sistema para mostrar su portada, controles y abrir tus apps de sonido con gestos rápidos.</string>
+    <string name="onboarding_disclaimer_body">Soundgaze launcher es una pantalla de inicio (Launcher) que se conecta a tus reproductores favoritos (Poweramp, Spotify, YouTube Music, UAPP…) mediante las sesiones multimedia del sistema para mostrar su portada, controles y abrir tus apps de sonido con gestos rápidos.</string>
     <string name="onboarding_permission_card_title">1. Concede acceso a notificaciones</string>
     <string name="onboarding_permission_card_body">Es necesario para leer la canción actual y enviar comandos de reproducción.</string>
 
@@ -119,4 +152,11 @@
 
     <string name="onboarding_customize_title">Personaliza tu experiencia</string>
     <string name="onboarding_customize_subtitle">Activa las funciones que prefieras (puedes cambiarlas cuando quieras en Ajustes).</string>
+
+    <string name="settings_section_about">Acerca de</string>
+    <string name="about_app_title" translatable="false">Soundgaze launcher</string>
+    <string name="about_app_version">Versión 1.1</string>
+    <string name="about_developer">Desarrollado con ❤️ por Oscar Josue Avila Gutiérrez</string>
+    <string name="about_github_handle" translatable="false">GitHub · @ojag95</string>
+    <string name="about_github_url" translatable="false">https://github.com/ojag95</string>
 </resources>

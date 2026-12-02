@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_listener_label">Soundgaze: media sessions</string>
+    <string name="media_access_title">Playback access</string>
+    <string name="media_access_message">To display what is playing on your device, grant Soundgaze Launcher notification access.</string>
+    <string name="media_access_button">Grant access</string>
+    <string name="media_access_granted">Granted</string>
+    <string name="media_access_denied">Not granted</string>
+    <string name="media_nothing_playing">Nothing playing</string>
+    <string name="media_nothing_playing_hint">Open your player with a gesture to start</string>
+    <string name="media_unknown_title">Unknown title</string>
+    <string name="media_play">Play</string>
+    <string name="media_pause">Pause</string>
+    <string name="media_next">Next</string>
+    <string name="media_previous">Previous</string>
+    <string name="media_artwork">Album art</string>
+
+    <string name="status_none">Idle</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_playing">Playing</string>
+    <string name="status_buffering">Buffering…</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_fast_forwarding">Fast forwarding</string>
+    <string name="status_rewinding">Rewinding</string>
+    <string name="status_skipping">Skipping</string>
+    <string name="status_error">Error</string>
+
+    <string name="action_back">Back</string>
+    <string name="action_all_apps">All apps</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_lock">Lock controls</string>
+    <string name="action_unlock">Unlock controls</string>
+
+    <string name="apps_title">Apps</string>
+    <string name="apps_pinned_section">Pinned</string>
+    <string name="apps_all_section">All apps</string>
+    <string name="apps_search">Search apps</string>
+    <string name="apps_clear_search">Clear search</string>
+    <string name="apps_empty">No apps found</string>
+    <string name="app_action_pin">Pin to top</string>
+    <string name="app_action_unpin">Unpin</string>
+    <string name="app_action_info">App info</string>
+    <string name="app_action_uninstall">Uninstall</string>
+    <string name="app_action_hide">Hide</string>
+    <string name="hidden_apps_title">Hidden apps</string>
+    <string name="hidden_apps_none">None</string>
+    <string name="hidden_apps_show_all_button">Show all</string>
+
+    <string name="gesture_swipe_right">Swipe right</string>
+    <string name="gesture_swipe_left">Swipe left</string>
+    <string name="gesture_swipe_up">Swipe up</string>
+    <string name="gesture_swipe_down">Swipe down</string>
+    <string name="gesture_actions_section">Launcher and system actions</string>
+    <string name="gesture_action_app_drawer">App drawer</string>
+    <string name="gesture_action_notifications">Notification shade</string>
+    <string name="gesture_action_launcher_settings">Launcher settings</string>
+    <string name="gesture_action_system_settings">System settings</string>
+    <string name="gesture_unassigned">Unassigned</string>
+    <string name="gesture_unassigned_hint">Unassigned · release to configure</string>
+    <string name="settings_title">Settings</string>
+    <string name="gesture_settings_section_gestures">Home screen gestures</string>
+    <string name="gesture_settings_section_gestures_hint">Choose which app opens with each gesture: your player or tools like Last.fm, Pano Scrobbler, ViPER4Android, an equalizer…</string>
+    <string name="gesture_settings_section_access">Permissions</string>
+    <string name="gesture_picker_none">None (leave unassigned)</string>
+
+    <string name="settings_section_status_bar">Top bar</string>
+    <string name="settings_section_player">Player</string>
+    <string name="settings_section_app_drawer">App drawer</string>
+    <string name="settings_section_system">System</string>
+
+    <string name="mini_player_position_title">Mini player</string>
+    <string name="mini_player_position_summary">Show current song and quick controls in the app list</string>
+    <string name="mini_player_pos_top">Top</string>
+    <string name="mini_player_pos_bottom">Bottom</string>
+    <string name="mini_player_pos_off">Off</string>
+    <string name="toggle_mini_player_full_width_title">Full-width mini player</string>
+    <string name="toggle_mini_player_full_width_summary">Extend the bar from edge to edge of the screen</string>
+
+    <string name="allowed_players_title">Allowed players</string>
+    <string name="allowed_players_all">All (any app with a media session)</string>
+    <string name="allowed_players_allow_all_button">Allow all (no filter)</string>
+    <string name="player_style_title">Player style</string>
+    <string name="player_style_summary">Choose how album art and controls are displayed</string>
+    <string name="player_style_classic">Classic</string>
+    <string name="player_style_fullscreen">Full-screen art</string>
+    <string name="player_style_color_gradient">Color gradient</string>
+    <string name="color_gradient_intensity_title">Color intensity</string>
+    <string name="track_alignment_title">Track alignment</string>
+    <string name="track_alignment_center">Centered</string>
+    <string name="track_alignment_start">Left</string>
+    <string name="player_font_title">Typography</string>
+    <string name="player_font_default">System</string>
+    <string name="player_font_serif">Serif</string>
+    <string name="player_font_monospace">Monospace</string>
+    <string name="toggle_battery_title">Show battery in full screen</string>
+    <string name="toggle_battery_summary">Display battery percentage and charging status when the status bar is hidden</string>
+    <string name="toggle_audio_output_title">Show audio output</string>
+    <string name="toggle_audio_output_summary">Indicate whether audio plays through Bluetooth, wired headphones, USB, or speaker</string>
+    <string name="toggle_custom_actions_title">Player custom actions</string>
+    <string name="toggle_custom_actions_summary">Extra buttons published by the app (shuffle, repeat, like…)</string>
+    <string name="toggle_dynamic_color_title">Color from album art</string>
+    <string name="toggle_dynamic_color_summary">Adapt the accent color to each album</string>
+    <string name="toggle_wavy_progress_title">Wavy progress bar</string>
+    <string name="toggle_wavy_progress_summary">Wave animation while playing (Material You style)</string>
+    <string name="toggle_tap_artwork_title">Tap album art to pause</string>
+    <string name="toggle_tap_artwork_summary">When off, tapping the album art opens the player app</string>
+    <string name="toggle_artwork_volume_title">Swipe album art for volume</string>
+    <string name="toggle_artwork_volume_summary">Swipe up to raise, down to lower. Swipe up outside the artwork for the app gesture</string>
+    <string name="toggle_artwork_swipe_skip_title">Swipe album art to skip tracks</string>
+    <string name="toggle_artwork_swipe_skip_summary">Swipe left or right on the artwork. Swipe outside it for app gestures</string>
+    <string name="toggle_gesture_hints_title">Show gesture hints</string>
+    <string name="toggle_gesture_hints_summary">Display what each assigned swipe gesture does on the home screen</string>
+    <string name="toggle_immersive_title">Full screen</string>
+    <string name="toggle_immersive_summary">Hide system bars; swipe from the edge to reveal them</string>
+    <string name="toggle_keep_screen_on_title">Keep screen on</string>
+    <string name="toggle_keep_screen_on_summary">Prevent the screen from turning off while playing music</string>
+    <string name="toggle_oled_saver_title">OLED screen saver (light AOD)</string>
+    <string name="toggle_oled_saver_summary">Show a dim clock on pure black after 20 s of inactivity</string>
+    <string name="oled_elements_title">Show in OLED screen saver</string>
+    <string name="oled_element_clock">Clock</string>
+    <string name="oled_element_track">Song and artist</string>
+    <string name="oled_element_artwork">Album art</string>
+    <string name="oled_element_battery">Battery</string>
+
+    <string name="battery_charging">Charging</string>
+    <string name="output_wired">Headphones</string>
+    <string name="output_speaker">Speaker</string>
+    <string name="volume_label">Volume</string>
+
+    <string name="onboarding_reopen_title">View welcome guide</string>
+    <string name="onboarding_reopen_summary">Reopen the initial setup assistant</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_finish">Get started</string>
+    <string name="onboarding_step_indicator">Step %1$d of %2$d</string>
+
+    <string name="onboarding_welcome_title">Welcome to Soundgaze Launcher</string>
+    <string name="onboarding_welcome_subtitle">Turn your Android into a dedicated music player</string>
+    <string name="onboarding_disclaimer_title">Important: This is not an audio player</string>
+    <string name="onboarding_disclaimer_body">Soundgaze launcher is a home screen (Launcher) that connects to your favorite music players (Poweramp, Spotify, YouTube Music, UAPP…) through system media sessions to display album art, controls, and launch your audio apps with quick gestures.</string>
+    <string name="onboarding_permission_card_title">1. Grant notification access</string>
+    <string name="onboarding_permission_card_body">Required to read the current song and send playback commands.</string>
+
+    <string name="onboarding_players_title">Choose your players</string>
+    <string name="onboarding_players_subtitle">Select which apps you want to control to ignore audio from browsers or social media. If none are selected, all media sessions will be shown.</string>
+
+    <string name="onboarding_customize_title">Customize your experience</string>
+    <string name="onboarding_customize_subtitle">Enable the features you prefer (you can change them anytime in Settings).</string>
+
+    <string name="settings_section_about">About</string>
+    <string name="about_app_version">Version 1.1</string>
+    <string name="about_developer">Developed with ❤️ by Oscar Josue Avila Gutiérrez</string>
+</resources>

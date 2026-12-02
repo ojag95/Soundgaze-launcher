@@ -5,15 +5,15 @@ plugins {
 }
 
 android {
-    namespace = "com.soundgaze.launcher"
-    compileSdk = 35
+    namespace = "com.ojag95.soundgazelauncher"
+    compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.soundgaze.launcher"
+        applicationId = "com.ojag95.soundgazelauncher"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        targetSdk = 36
+        versionCode = 3
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -22,8 +22,6 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            // Usa la firma debug por defecto para poder compilar y probar "release"
-            // directamente sin configurar un keystore propio todavía.
             signingConfig = signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
